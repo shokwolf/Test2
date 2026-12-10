@@ -1,0 +1,36 @@
+appId: iq.gov.fsc.archive
+productName: المحكمة الاتحادية العليا - نظام الأرشفة
+copyright: Republic of Iraq - Federal Supreme Court
+extraMetadata:
+  main: electron/main.cjs
+  author: Muhannad Ali Hashim
+  description: Correspondence Archive System - Federal Supreme Court of Iraq
+directories:
+  output: dist-electron
+files:
+  - electron/**/*
+  - '!**/node_modules/**/*'
+extraResources:
+  - from: dist
+    to: dist
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: public/favicon.ico
+  artifactName: FederalSupremeCourt-Archive-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: المحكمة الاتحادية العليا - الأرشفة
+  installerIcon: public/favicon.ico
+  uninstallerIcon: public/favicon.ico
+  unicode: true
+portable:
+  artifactName: FederalSupremeCourt-Archive-Portable-${version}.exe
